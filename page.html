@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SketchAhead — Beat the machine</title><style>
+/*FONTS*/
+*{box-sizing:border-box}body{--bg:#f6f5ef;--ink:#202622;--dim:#63675e;--line:#d4d6cd;--accent:#bb4023;--mint:#d9efdb;--gold:#ffe884;--paper:#fffefa;margin:0;color:var(--ink);background:var(--bg);font:16px/1.45 DM,Arial,sans-serif}button,a,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}button,a{text-decoration:none;background:none;border:0;padding:0}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #db7348;outline-offset:3px}button:hover,a:hover{color:var(--accent)}button:disabled{opacity:.42;cursor:default}header,main,footer{width:min(1140px,92%);margin:auto}header,footer,.row,.tabs,.logo,.actions,.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,footer,.between{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--line)}.logo{font:bold 23px DM;letter-spacing:-1.3px;gap:8px}.logo svg{width:38px}.tabs{gap:6px}.tabs a,.tabs button,.btn,select{font-size:14px;font-weight:700;padding:9px 14px;border-radius:10px}.tabs a[aria-current],.tabs button[aria-pressed=true],.dark{background:var(--ink);color:white}.btn,select{border:1px solid var(--line);background:var(--paper)}.dark{background:var(--ink);border-color:var(--ink)}.dark:hover{background:#3d433e;color:#fff}.tiny,.tag,footer{font:12px/1.5 Mono,monospace;letter-spacing:.03em;color:var(--dim)}.tag{text-transform:uppercase;letter-spacing:.09em;font-size:11px}.signal{display:inline-block;width:8px;height:8px;border-radius:50%;background:#45864b;margin-right:7px}.intro{padding:32px 0 24px}.intro p,p{margin:7px 0;color:var(--dim)}h1,h2,h3{margin:0;font-weight:700;line-height:1.12;letter-spacing:-.05em}h1{font-size:clamp(34px,4.1vw,58px)}h2{font-size:30px}h3{font-size:21px;letter-spacing:-.03em}em{font:bold 1.2em/.8 Note,cursive;color:var(--accent);letter-spacing:-.035em}.grid{display:grid;grid-template-columns:1.24fr 1fr;gap:20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden;min-width:0}.pad{padding:24px}.toolbar{padding:13px 17px;justify-content:space-between;border-bottom:1px solid var(--line);gap:7px}.toolbar button{font-size:14px;font-weight:700}.canvas{position:relative;background-image:radial-gradient(#d9dad3 .9px,transparent 1px);background-size:17px 17px;background-position:center;overflow:hidden}.canvas svg{display:block;width:100%;height:clamp(280px,37vh,405px);touch-action:none;cursor:crosshair;user-select:none}.corner{position:absolute;bottom:12px;left:16px;color:var(--dim);font:bold 21px Note;pointer-events:none}.controls{padding:16px 18px;border-top:1px solid var(--line)}input[type=range]{accent-color:var(--accent);min-width:90px;flex:1;cursor:pointer}.controls input{width:40%}.score{padding:24px;display:flex;flex-direction:column;gap:17px}.big{font-size:clamp(40px,4vw,54px);letter-spacing:-.06em;font-weight:bold;line-height:1}.pill{padding:5px 10px;border-radius:8px;background:var(--mint);font:bold 13px DM;display:inline-flex;align-items:center;gap:6px}.barrow{display:grid;grid-template-columns:74px auto 53px;gap:12px;align-items:center;margin:10px 0;font-size:15px}.meter{background:#ecece6;border-radius:4px;overflow:hidden;height:12px}.fill{height:100%;background:#acb7aa;border-radius:4px;transition:width .28s}.barrow:first-child .fill{background:#e25e39}.barrow .tiny{text-align:right;color:var(--ink)}.rule{border-top:1px solid var(--line);padding-top:17px}.change{background:#faf3cf;border-radius:12px;padding:15px;font-size:15px}.change p{color:var(--ink);margin:6px 0}.link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:14px}.foot{margin-top:auto}.picks{margin:24px 0 16px}.examples{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:12px}.examples button{border-radius:12px;border:1px solid var(--line);background:var(--paper);padding:8px;font-weight:700;font-size:14px}.examples button.active{border:2px solid var(--accent);padding:7px}.examples svg{display:block;margin:auto;width:100%;max-height:64px}footer{margin-top:30px;border-top:1px solid var(--line);padding:18px 0 32px;font-size:11px}footer a{text-decoration:underline}section[hidden], [hidden]{display:none!important}.view{animation:enter .23s ease-out}@keyframes enter{from{opacity:0;transform:translateY(6px)}}.alg{margin:22px 0}.stage{padding:23px;background:#f0f1e9;border-radius:12px;margin-top:16px}.stage strong{font-size:20px;letter-spacing:-.04em}.stage p{font-size:15px}.votes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0}.votes button{min-height:38px;border-radius:7px;background:#e8e9e1;font-size:12px}.votes button.chosen{outline:2px solid var(--ink)}.votes button.win{background:var(--mint)}.votes button:hover{color:var(--accent)}.report{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:20px}.report .card{padding:18px}.report .picked{background:var(--mint)}.report h2{margin:10px 0}.numbers{font:15px Mono}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:14px 9px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--dim);font-size:13px}td{font-family:Mono;font-size:14px}.caption{font-size:14px;color:var(--dim)}.highlight{background:var(--mint)}.note{margin:20px 0 10px}.note p{max-width:75ch}.mist{font:bold 21px Note;color:var(--accent)}.stack{display:flex;flex-direction:column;gap:14px}.info{max-width:780px}.info p{margin:10px 0 20px}.tiny b{color:var(--ink)}.pointer{font:700 17px Note}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.examples{grid-template-columns:repeat(4,1fr)}.report{grid-template-columns:1fr}.score,.pad{padding:18px}header>.tiny{display:none}.intro{padding:24px 0 16px}.tabs a,.tabs button{padding:8px 10px}.votes{grid-template-columns:repeat(5,1fr)}.canvas svg{height:300px}.toolbar .tiny{font-size:10px}.controls{padding:13px 12px}.intro p{font-size:15px}}@media(max-width:540px){.tabs{gap:2px}.tabs a,.tabs button{font-size:13px;padding:8px}.btn,select{font-size:13px;padding:8px 10px}header{padding:14px 0}.score{gap:13px}.row{gap:9px}.examples{gap:6px}.grid{gap:14px}.controls .tiny{font-size:11px}.votes{grid-template-columns:repeat(4,1fr)}.stage{padding:15px}.examples button{font-size:13px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/*MIDNIGHT*/</style></head><body class="landing">
+<div id="sky" aria-hidden="true"></div><header>
+<a href="#home" class="logo" aria-label="SketchAhead home"><svg viewBox="0 0 40 40" fill="none"><path d="M5 26 20 5l7 1L11 29M14 33 31 10l4 7-12 16Z" fill="#619aff"/><path d="m5 26 6 3-8 6Zm9 7L31 10 20 33Z" fill="white"/></svg>Sketch<span>Ahead</span></a>
+<nav class="tabs"><a href="#home">Play</a><a href="#studio">Sketch lab</a><a href="#inside">How it works</a><a href="#results">Results</a><a href="#why">Why this model?</a></nav>
+<div class="row"><span class="tiny" id="network"></span><button id="sound" class="circle" aria-label="Toggle sound" aria-pressed="false">Sound off</button></div></header>
+<main>
+<section id="home" class="view" hidden>
+<div id="front">
+<div class="overline"><i></i> MULTIPLAYER DRAWING GAME</div>
+<h1>Beat the<br><span>machine.</span></h1>
+<p>One friend draws. Everyone else guesses. Can you call it before the AI does?</p>
+<div class="heroactions"><button id="open" class="btn dark">Play with friends <span>↗</span></button><a class="btn" href="#studio">Try solo</a></div>
+<div class="row subline"><span>2–6 players</span>·<span>35 seconds</span>·<button id="guide">How to play</button></div>
+<button id="dailyBtn"><svg viewBox="0 0 36 36"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M18 2 33 11V25L18 34 3 25V11Z"/><path fill="currentColor" d="M20 7 9 21h7l-1 8 12-15h-8Z"/></svg><span><b>Daily challenge</b><small>Five sketches · Solo race</small></span><span>→</span></button>
+</div>
+<div class="artinfo"><a id="demoLink" href="https://raw.githubusercontent.com/priyansh-codeit/SketchAhead/main/SketchAhead_Demo.mp4" target="_blank" rel="noopener">▶ Watch demo · 0:44</a></div>
+<div id="dock" hidden></div>
+</section>
+<section id="daily" hidden class="view"><div id="dailyarea"></div></section>
+<section id="match" class="view" hidden>
+<div class="row between matchbar"><div class="row"><span class="tag" id="roomtitle"></span><button id="invite" class="link">Copy invite</button></div><div class="row"><button id="guide2" class="link">Rules</button><button class="link" id="exitroom">Leave</button></div></div>
+<div id="gamearea"></div>
+</section>
+<dialog id="help"><button class="link" id="dismiss">Close ×</button><div class="overline">FIELD GUIDE</div><h2>How to play</h2>
+<ol><li><b>Make a room.</b> Send the six-character code to up to five friends. On one screen, choose Local duo and take turns looking away.</li><li><b>Draw the secret word.</b> The artist has 35 seconds. No letters or numbers. Each player draws once per match.</li><li><b>Take two guesses.</b> Pick one of eight objects. The bot checks the sketch roughly every two seconds and again at the reveal. Its first correct guess counts.</li><li><b>Beat the bot.</b> A correct answer earns 60 points, plus 40 if you answer before the bot or it misses. The artist gets 60 if anyone guesses right. Highest total wins and ties are shared.</li></ol>
+<p>New to machine learning? The bot learned from examples. It measures lines and shapes and chooses the closest category. Open Sketch lab to see how one stroke can change the answer.</p>
+</dialog><div id="toast" role="status" hidden></div>
+<section id="studio" class="view">
+<div class="intro row between"><div><h1>Which stroke <em>gave it away?</em></h1><p>Draw an object or replay a sample. The bars show how strongly the model favours each answer, not how often it will be right.</p></div><button class="btn dark" id="new">＋ New drawing</button></div>
+<div class="grid">
+<div class="card">
+<div class="toolbar"><span id="origin" class="tiny"></span><div class="row"><button id="undo">↶ Undo</button><button id="restore">Restore</button><button id="clear">Clear</button></div></div>
+<div class="canvas"><svg id="paper" viewBox="0 0 480 340" aria-label="Drawing area. Use a pointer or choose a sample below."></svg><span class="corner" id="hint"></span></div>
+<div class="row controls"><button class="btn dark" id="play">▶ Replay</button><input aria-label="Ink visible" type="range" id="scrub" min="1" max="100" value="100"><span id="pct" class="tiny">100% ink</span></div></div>
+<div class="card score">
+<div class="row between"><span class="tag">Model's guess</span><span class="pill" id="winner"></span></div>
+<div class="big" aria-live="polite" id="guess"></div>
+<div><div class="row between"><span class="tiny">Top three guesses</span><span class="tiny">Model score</span></div><div id="bars"></div></div>
+<div class="change" id="change"></div>
+<div class="row between foot"><a class="link" href="#inside">Explain this guess →</a><span class="tiny" id="actual"></span></div>
+</div></div>
+<div class="picks"><div class="row between"><h3>Run a saved drawing</h3><div class="row"><select id="split" aria-label="Sample split"><option value="test">Held-out drawings</option><option value="train">Seen in training</option></select><button class="btn" id="more">Next set ↗</button></div></div>
+<div class="examples" id="gallery"></div><p class="caption" id="splitnote"></p></div>
+</section>
+<section id="inside" class="view" hidden>
+<div class="intro"><h1>One sketch, <em>three ways to decide.</em></h1><p>A model learns patterns from examples. Here, three models see exactly the same strokes. Use the arrows to follow each decision.</p></div>
+<div class="grid"><div class="card pad">
+<div class="row between"><h3 id="inkname">Same input</h3><a href="#studio" class="link">Edit drawing</a></div>
+<div class="canvas"><svg id="small" viewBox="0 0 480 340" aria-label="Current drawing with feature overlay"></svg></div>
+<div class="row controls"><span class="tiny">Ink</span><input type="range" min="1" max="100" value="100" id="fraction" aria-label="Model input percentage"><span class="tiny" id="partial"></span></div><div id="allthree"></div>
+</div>
+<div class="card pad"><div class="tabs" id="methods"><button data-key="tree">One tree</button><button data-key="bag">Bagging</button><button data-key="boost">Boosting</button></div><div class="alg" id="lesson"></div><div id="stepper"></div></div></div>
+</section>
+<section class="view" id="results" hidden><div class="intro"><h1>How early is <em>early enough?</em></h1><p>Accuracy is the share of right guesses. Macro F1 balances missed and incorrect guesses, giving every object equal weight. Higher is better.</p></div><div id="tables"></div></section>
+<section class="view" id="why" hidden><div class="intro"><h1 id="whytitle"></h1></div><div class="card pad info" id="rationale"></div></section>
+</main>
+<footer><span>SketchAhead / 1,600 sketches · 8 classes</span><span>Adapted from <a href="https://github.com/googlecreativelab/quickdraw-dataset">Quick, Draw! by Google</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="#why">Data notes</a></span><a href="/report.pdf" id="report">PDF report ↗</a></footer>
+<script>(function(){
+/*ENGINE*/
+const R=__results__,M=__models__,examples=__examples__;
+/*GAME*/
+/*APP*/
+/*PARTY*/
+})();</script><!--LICENSES--></body></html>
