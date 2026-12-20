@@ -1,0 +1,36 @@
+name: Quick Draw classical training
+on:
+  push:
+    branches: [classical-ml-scale]
+    paths: ['.github/workflows/scale-training.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: python download_quickdraw.py --per-class 10000
+      - run: python train.py --data quickdraw_data
+      - run: npm test
+      - run: node build.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-classical-models
+          path: |
+            models.json
+            results.json
+            splits.json
+            examples.json
+            index.html
+            quickdraw_data/manifest.json
+          if-no-files-found: error
