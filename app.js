@@ -76,7 +76,7 @@ function update(fast=false){
  $('hint').textContent=n?'':'Start drawing here'
  paper.innerHTML=ink(sample?fitted(drawing).length?E.prefix(fitted(drawing),portion/100):[]:active)
  if(!ok){
-  a=null;$('guess').textContent='Waiting for ink';$('bars').innerHTML='<p>Try a cat, sun, tree, umbrella, bicycle, fish, flower or house.</p>';$('change').innerHTML='Lift your pen to get a guess. The model only knows these eight objects.';lesson();return
+  a=null;$('live-comparison').innerHTML='';$('guess').textContent='Waiting for ink';$('bars').innerHTML='<p>Try a cat, sun, tree, umbrella, bicycle, fish, flower or house.</p>';$('change').innerHTML='Lift your pen to get a guess. The model only knows these eight objects.';lesson();return
  }
  a=E.score(M,E.features(active));render(fast)
  if(online&&!fast){
@@ -89,6 +89,7 @@ function render(fast){
  const v=a[R.winner],c=top(v)
  $('guess').textContent=cat(c)
  $('bars').innerHTML=bars(v)
+ $('live-comparison').innerHTML=keys.map(k=>`<div class="model-strip ${k}"><span>${labels[k]}</span><strong>${cat(top(a[k]))}</strong><span>${pct(Math.max(...a[k]))}</span><div class="meter"><div class="fill" style="width:${pct(Math.max(...a[k]))}"></div></div></div>`).join('')
  const card=$('change')
  if(fast||portion!==100){card.innerHTML='<b>Rewind the ink</b><p>Each guess uses only the visible part. Return to 100% to test individual strokes.</p>'}
  else if(ghost){
