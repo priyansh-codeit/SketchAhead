@@ -1,5 +1,5 @@
 """Run from the project directory with Node.js on PATH."""
-import json, subprocess, pathlib, hashlib
+import json, subprocess, pathlib, hashlib, argparse
 import numpy as np
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import BaggingClassifier,GradientBoostingClassifier
@@ -19,16 +19,21 @@ def export(m,reg=False):
             v=t.value[i,0]
             out.append([(v/v.sum()).tolist()])
     return out
-files=sorted(pathlib.Path('data').glob('*.jsonl'))
+parser=argparse.ArgumentParser()
+parser.add_argument('--data', type=pathlib.Path, default=pathlib.Path('quickdraw_data'))
+args=parser.parse_args()
+files=sorted(args.data.glob('*.jsonl'))
+if not files: parser.error('No drawings found; run download_quickdraw.py first')
+if len(files)!=8: parser.error('Legacy game supports eight classes; all-class training needs a new model')
 cats=[p.stem for p in files]
 rows=[(i,*json.loads(s)) for i,p in enumerate(files) for s in p.read_text().splitlines()]
 y=np.array([r[0] for r in rows]); D=[r[2] for r in rows]
-assert len(rows)==len(set(str(r[1]) for r in rows))==len(set(map(str,D)))==1600
+assert len(rows)==len(set(str(r[1]) for r in rows))==len(set(map(str,D)))
 train,rest=train_test_split(np.arange(len(rows)),test_size=.3,stratify=y,random_state=42)
 val,test=train_test_split(rest,test_size=.5,stratify=y[rest],random_state=42)
 splits=dict(train=train,validation=val,test=test)
 dump('splits.json',{k:[str(rows[j][1]) for j in v] for k,v in splits.items()})
-X=run(D).reshape(len(D),4,-1)
+X=np.concatenate([run(D[i:i+512]) for i in range(0,len(D),512)]).reshape(len(D),4,-1)
 print(X.shape,flush=True)
 models={'tree':DecisionTreeClassifier(max_depth=9,min_samples_leaf=6,random_state=42),
         'bag':BaggingClassifier(estimator=DecisionTreeClassifier(max_depth=13,min_samples_leaf=3),n_estimators=31,random_state=42,n_jobs=1),
@@ -48,7 +53,7 @@ for k in models:print(k,validation[k]['mean'],results['test'][k])
 boost=models['boost']
 assert all(np.array_equal(ix,np.arange(X.shape[-1])) for ix in models['bag'].estimators_features_)
 dump('models.json',dict(tree=export(models['tree']),bag=[export(m) for m in models['bag'].estimators_],boost=[[export(t,True) for t in stage] for stage in boost.estimators_],base=np.log(boost.init_.class_prior_).tolist(),rate=boost.learning_rate))
-js=run(D,'models.json')
+js=np.concatenate([run(D[i:i+512],'models.json') for i in range(0,len(D),512)])
 errors={}
 for i,(k,m) in enumerate(models.items()):
     ref=m.predict_proba(X.reshape(-1,X.shape[-1]))
