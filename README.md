@@ -30,6 +30,8 @@ npm start
 
 Open [localhost:3000](http://localhost:3000). Use a second browser profile or private window to join another seat. To play without a server, save `index.html` and open it in a browser. **Local duo**, **Daily challenge** and the full model lab work from this file. Online invites require the server.
 
+If port 3000 is already in use, stop the other local server before starting SketchAhead. Keep the terminal running while playing online; closing it stops the server.
+
 ## Where to find the assignment
 
 | Requirement | Demonstration |
