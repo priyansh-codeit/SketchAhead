@@ -62,6 +62,8 @@ The selection rule gives equal weight to 25%, 50%, 75% and 100% of the drawn pat
 
 The game ships with trained artifacts, so training is optional. To regenerate them, use Python 3.12 and Node on PATH. From the root, in a fresh virtual environment, run
 
+Create the virtual environment with `python -m venv .venv`, then activate it using `.venv\Scripts\activate` on Windows Command Prompt or `source .venv/bin/activate` on macOS/Linux.
+
 ```sh
 python -m pip install -r requirements.txt
 python train.py
